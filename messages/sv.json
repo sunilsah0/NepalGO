@@ -1,0 +1,7 @@
+{
+  "Home": { "title": "En plattform. Hela Nepal.", "subtitle": "Hotell, vandringar, flyg, guider och turer på ett ställe.", "vendor": "Leverantörsportal", "creator": "Skaparportal", "admin": "Adminportal", "explore": "Utforska", "login": "Logga in", "signup": "Skapa konto" },
+  "Explore": { "title": "Utforska Nepal", "search": "Sök vandringar, hotell, turer...", "allRegions": "Alla regioner", "allCategories": "Alla kategorier", "none": "Inga annonser hittades.", "price": "Pris", "view": "Visa detaljer", "go": "Sök" },
+  "Listing": { "whatsapp": "Chatta på WhatsApp", "bookTitle": "Begär bokning", "date": "Datum", "guests": "Gäster", "payNow": "Betala nu (efter verifiering)", "payLater": "Boka nu, betala senare", "send": "Skicka förfrågan", "loginFirst": "Logga in för att boka", "back": "Tillbaka", "by": "av" },
+  "Cat": { "STAY": "Hotell / homestay", "TREK": "Vandring", "TOUR": "Resepaket", "TRANSPORT": "Buss / transport", "FLIGHT": "Flyg / helikopter", "GUIDE": "Guide" },
+  "Reg": { "HIMALAYAN": "Himalaya", "HILLY": "Kullandet", "TERAI": "Terai" }
+}

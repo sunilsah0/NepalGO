@@ -1,0 +1,7 @@
+{
+  "Home": { "title": "一个平台，整个尼泊尔。", "subtitle": "酒店、徒步、航班、向导和旅游，尽在一处。", "vendor": "商家门户", "creator": "创作者门户", "admin": "管理员门户", "explore": "探索", "login": "登录", "signup": "注册" },
+  "Explore": { "title": "探索尼泊尔", "search": "搜索徒步、酒店、旅游...", "allRegions": "所有地区", "allCategories": "所有类别", "none": "未找到相关内容。", "price": "价格", "view": "查看详情", "go": "搜索" },
+  "Listing": { "whatsapp": "通过 WhatsApp 聊天", "bookTitle": "申请预订", "date": "日期", "guests": "人数", "payNow": "立即付款（验证后）", "payLater": "先预订，稍后付款", "send": "发送申请", "loginFirst": "登录后预订", "back": "返回", "by": "由" },
+  "Cat": { "STAY": "酒店 / 民宿", "TREK": "徒步", "TOUR": "旅游套餐", "TRANSPORT": "巴士 / 交通", "FLIGHT": "航班 / 直升机", "GUIDE": "向导" },
+  "Reg": { "HIMALAYAN": "喜马拉雅", "HILLY": "山地", "TERAI": "特莱平原" }
+}

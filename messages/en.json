@@ -1,0 +1,7 @@
+{
+  "Home": { "title": "One platform. All of Nepal.", "subtitle": "Hotels, treks, flights, guides and tours in one place.", "vendor": "Vendor portal", "creator": "Creator portal", "admin": "Admin portal", "explore": "Explore", "login": "Log in", "signup": "Sign up" },
+  "Explore": { "title": "Explore Nepal", "search": "Search treks, hotels, tours...", "allRegions": "All regions", "allCategories": "All categories", "none": "No listings found.", "price": "Price", "view": "View details", "go": "Search" },
+  "Listing": { "whatsapp": "Chat on WhatsApp", "bookTitle": "Request a booking", "date": "Date", "guests": "Guests", "payNow": "Pay now (after verification)", "payLater": "Book now, pay later", "send": "Send request", "loginFirst": "Log in to book", "back": "Back", "by": "by" },
+  "Cat": { "STAY": "Hotel / homestay", "TREK": "Trek", "TOUR": "Tour package", "TRANSPORT": "Bus / transport", "FLIGHT": "Flight / helicopter", "GUIDE": "Guide" },
+  "Reg": { "HIMALAYAN": "Himalayan", "HILLY": "Hilly", "TERAI": "Terai" }
+}
