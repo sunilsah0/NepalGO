@@ -3,6 +3,7 @@
 import { useActionState } from 'react';
 import { useTranslations } from 'next-intl';
 import { createBooking } from '@/lib/booking-actions';
+import { Link } from '@/i18n/navigation';
 
 export default function BookingForm({ listingId }: { listingId: string }) {
   const t = useTranslations('Listing');
@@ -27,6 +28,7 @@ export default function BookingForm({ listingId }: { listingId: string }) {
         <input type="radio" name="payMode" value="PAY_NOW" /> {t('payNow')}
       </label>
       {state && <p className={state.ok ? 'text-sm text-emerald-700' : 'text-sm text-red-600'}>{state.msg}</p>}
+      {state?.ok && <Link href="/bookings" className="text-sm underline">My bookings</Link>}
       <button disabled={pending} className="rounded-full bg-red-600 px-5 py-2 font-semibold text-white disabled:opacity-60">
         {pending ? '...' : t('send')}
       </button>

@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
 import { Link } from '@/i18n/navigation';
 import LangSwitcher from '@/components/LangSwitcher';
+import Stars from '@/components/Stars';
 
 const CATS = ['STAY', 'TREK', 'TOUR', 'TRANSPORT', 'FLIGHT', 'GUIDE'] as const;
 const REGS = ['HIMALAYAN', 'HILLY', 'TERAI'] as const;
@@ -37,6 +38,14 @@ export default async function Explore({
     orderBy: { createdAt: 'desc' },
   });
 
+  const stats = await db.review.groupBy({
+    by: ['listingId'],
+    where: { listingId: { in: listings.map((l) => l.id) } },
+    _avg: { rating: true },
+    _count: { _all: true },
+  });
+  const byId = new Map(stats.map((s) => [s.listingId, s]));
+
   const field = 'rounded-full border border-slate-300 bg-white px-4 py-2';
 
   return (
@@ -44,6 +53,8 @@ export default async function Explore({
       <div className="mb-6 flex items-center justify-between">
         <Link href="/" className="text-xl font-bold">Nepal<span className="text-red-600">Go</span></Link>
         <Link href="/bookings" className="underline">My bookings</Link>
+        <Link href="/planner" className="underline">AI planner</Link>
+        <Link href="/translate" className="underline">Translator</Link>
         <LangSwitcher />
       </div>
       <h1 className="mb-4 text-3xl font-bold">{t('title')}</h1>
@@ -73,6 +84,12 @@ export default async function Explore({
               <div className="text-xs text-slate-500">{tc(l.category)} · {tr(l.region)}</div>
               <div className="mt-1 font-semibold">{l.title}</div>
               <div className="text-sm text-slate-500">{l.vendor.businessName}</div>
+              {byId.get(l.id) && (
+                <div className="text-sm">
+                  <Stars value={byId.get(l.id)!._avg.rating ?? 0} />{' '}
+                  <span className="text-slate-500">({byId.get(l.id)!._count._all})</span>
+                </div>
+              )}
               <div className="mt-2 text-lg font-bold">${l.priceUsd}</div>
             </div>
           </Link>

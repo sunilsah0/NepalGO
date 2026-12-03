@@ -4,6 +4,8 @@ import { auth } from '@/auth';
 import { db } from '@/lib/db';
 import { Link } from '@/i18n/navigation';
 import BookingForm from '@/components/BookingForm';
+import ReviewForm from '@/components/ReviewForm';
+import Stars from '@/components/Stars';
 import LangSwitcher from '@/components/LangSwitcher';
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
@@ -16,6 +18,20 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   if (!l || l.status !== 'APPROVED' || l.vendor.status !== 'APPROVED') notFound();
 
   const session = await auth();
+  const reviews = await db.review.findMany({
+    where: { listingId: id },
+    include: { user: true },
+    orderBy: { createdAt: 'desc' },
+  });
+  const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
+
+  const myTrip = session?.user
+    ? await db.booking.findFirst({
+        where: { userId: session.user.id, listingId: id, status: 'CONFIRMED' },
+      })
+    : null;
+  const mine = session?.user ? reviews.find((r) => r.userId === session.user.id) : undefined;
+
   const phone = l.vendor.whatsapp.replace(/\D/g, '');
   const wa = `https://wa.me/${phone}?text=${encodeURIComponent(`Hi, I am interested in: ${l.title}`)}`;
 
@@ -36,6 +52,11 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
           <div className="mt-4 text-sm text-slate-500">{tc(l.category)} · {tr(l.region)}</div>
           <h1 className="mt-1 text-3xl font-bold">{l.title}</h1>
           <div className="text-slate-600">{t('by')} {l.vendor.businessName}</div>
+          {reviews.length > 0 && (
+            <div className="mt-1 text-sm">
+              <Stars value={avg} /> {avg.toFixed(1)} <span className="text-slate-500">({reviews.length})</span>
+            </div>
+          )}
           <div className="mt-3 text-3xl font-bold">${l.priceUsd}</div>
           <p className="mt-4 whitespace-pre-line">{l.description}</p>
           <a
@@ -46,6 +67,28 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
           >
             {t('whatsapp')}
           </a>
+
+          <section id="reviews" className="mt-10">
+            <h2 className="mb-3 text-xl font-bold">Reviews</h2>
+            {myTrip && (
+              <div className="mb-4">
+                <ReviewForm listingId={l.id} rating={mine?.rating} comment={mine?.comment} />
+              </div>
+            )}
+            <div className="flex flex-col gap-3">
+              {reviews.map((r) => (
+                <div key={r.id} className="rounded-xl bg-white p-4 shadow">
+                  <div className="flex items-center gap-2">
+                    <Stars value={r.rating} />
+                    <span className="text-sm font-semibold">{r.user.name.split(' ')[0]}</span>
+                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-900">Verified traveler</span>
+                  </div>
+                  <p className="mt-1 text-sm">{r.comment}</p>
+                </div>
+              ))}
+              {reviews.length === 0 && <p className="text-slate-600">No reviews yet.</p>}
+            </div>
+          </section>
         </div>
 
         <div>

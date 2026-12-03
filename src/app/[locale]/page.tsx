@@ -13,6 +13,12 @@ export default function Home() {
         <Link className="rounded-full bg-red-600 px-6 py-3 font-semibold text-white" href="/explore">
           {t('explore')}
         </Link>
+        <Link className="ml-3 rounded-full bg-sky-700 px-6 py-3 font-semibold text-white" href="/planner">
+          AI trip planner
+        </Link>
+        <Link className="ml-3 rounded-full bg-emerald-700 px-6 py-3 font-semibold text-white" href="/translate">
+          Translator
+        </Link>
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link className="rounded-full bg-emerald-700 px-5 py-2 text-white" href="/vendor">{t('vendor')}</Link>

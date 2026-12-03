@@ -49,12 +49,12 @@ export async function createBooking(_prev: R | null, formData: FormData): Promis
   });
 
   revalidatePath('/', 'layout');
-  return {
+    return {
     ok: true,
     msg:
       parsed.data.payMode === 'PAY_NOW'
-        ? 'Request sent. Online payment is added in Phase 2, so the vendor will contact you about payment.'
-        : 'Request sent. The vendor will confirm your booking.',
+        ? 'Request sent. Open My bookings and pay with the test card.'
+        : 'Request sent. The vendor will confirm it. You can pay any time from My bookings.',
   };
 }
 

@@ -25,6 +25,7 @@ export default async function VendorBookings({ params }: { params: Promise<{ loc
               </div>
             </div>
             <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold">{b.status}</span>
+            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold">{b.paymentStatus}</span>
             {b.status !== 'CONFIRMED' && (
               <form action={setBookingStatus.bind(null, b.id, 'CONFIRMED')}>
                 <button className="rounded-full bg-emerald-700 px-4 py-1 text-sm text-white">Confirm</button>
