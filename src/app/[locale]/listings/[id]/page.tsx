@@ -7,6 +7,11 @@ import BookingForm from '@/components/BookingForm';
 import ReviewForm from '@/components/ReviewForm';
 import Stars from '@/components/Stars';
 import LangSwitcher from '@/components/LangSwitcher';
+import VideoEmbed from '@/components/VideoEmbed';
+
+
+
+
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -24,7 +29,12 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
     orderBy: { createdAt: 'desc' },
   });
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
-
+  const posts = await db.creatorPost.findMany({
+    where: { listingId: id, status: 'APPROVED' },
+    include: { user: true },
+    orderBy: { createdAt: 'desc' },
+    take: 4,
+  });
   const myTrip = session?.user
     ? await db.booking.findFirst({
         where: { userId: session.user.id, listingId: id, status: 'CONFIRMED' },
@@ -67,7 +77,20 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
           >
             {t('whatsapp')}
           </a>
-
+          {posts.length > 0 && (
+            <section className="mt-10">
+              <h2 className="mb-3 text-xl font-bold">Videos from creators</h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {posts.map((p) => (
+                  <div key={p.id}>
+                    <VideoEmbed url={p.videoUrl} title={p.title} />
+                    <div className="mt-1 text-sm font-semibold">{p.title}</div>
+                    <div className="text-xs text-slate-500">by {p.user.name.split(' ')[0]}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
           <section id="reviews" className="mt-10">
             <h2 className="mb-3 text-xl font-bold">Reviews</h2>
             {myTrip && (

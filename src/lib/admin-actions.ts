@@ -15,3 +15,11 @@ export async function setListingStatus(id: string, status: 'APPROVED' | 'REJECTE
   await db.listing.update({ where: { id }, data: { status } });
   revalidatePath('/', 'layout');
 }
+
+
+
+export async function setPostStatus(id: string, status: 'APPROVED' | 'REJECTED') {
+  await assertRole(['ADMIN']);
+  await db.creatorPost.update({ where: { id }, data: { status } });
+  revalidatePath('/', 'layout');
+}

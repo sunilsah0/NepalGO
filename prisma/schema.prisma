@@ -64,6 +64,7 @@ model User {
   bookings     Booking[]
   reviews      Review[]
   aiRequests   AiRequest[]
+  posts        CreatorPost[]
 }
 
 model Vendor {
@@ -91,6 +92,7 @@ model Listing {
   createdAt   DateTime  @default(now())
   bookings    Booking[]
   reviews     Review[]
+  posts       CreatorPost[]
 }
 
 model Booking {
@@ -132,4 +134,21 @@ model AiRequest {
   createdAt DateTime @default(now())
 
   @@index([userId, createdAt])
+}
+
+
+
+model CreatorPost {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  listingId String?
+  listing   Listing? @relation(fields: [listingId], references: [id])
+  title     String
+  videoUrl  String
+  note      String
+  status    Status   @default(PENDING)
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
 }

@@ -55,6 +55,7 @@ export default async function Explore({
         <Link href="/bookings" className="underline">My bookings</Link>
         <Link href="/planner" className="underline">AI planner</Link>
         <Link href="/translate" className="underline">Translator</Link>
+        <Link href="/watch" className="underline">Watch</Link>
         <LangSwitcher />
       </div>
       <h1 className="mb-4 text-3xl font-bold">{t('title')}</h1>

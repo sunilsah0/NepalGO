@@ -19,6 +19,9 @@ export default function Home() {
         <Link className="ml-3 rounded-full bg-emerald-700 px-6 py-3 font-semibold text-white" href="/translate">
           Translator
         </Link>
+        <Link className="ml-3 rounded-full bg-fuchsia-700 px-6 py-3 font-semibold text-white" href="/watch">
+          Watch
+        </Link>
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link className="rounded-full bg-emerald-700 px-5 py-2 text-white" href="/vendor">{t('vendor')}</Link>

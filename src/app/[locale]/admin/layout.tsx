@@ -18,6 +18,7 @@ export default async function AdminLayout({
         { href: '/admin', label: 'Overview' },
         { href: '/admin/vendors', label: 'Approve vendors' },
         { href: '/admin/listings', label: 'Approve listings' },
+        { href: '/admin/content', label: 'Approve content' },
         { href: '/admin/bookings', label: 'All bookings' },
       ]}
     >
