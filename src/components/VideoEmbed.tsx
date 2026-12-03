@@ -1,6 +1,8 @@
+import { useTranslations } from 'next-intl';
 import { youtubeId } from '@/lib/video';
 
 export default function VideoEmbed({ url, title }: { url: string; title: string }) {
+  const t = useTranslations('Watch');
   const id = youtubeId(url);
 
   if (id) {
@@ -26,7 +28,7 @@ export default function VideoEmbed({ url, title }: { url: string; title: string 
       rel="noopener noreferrer nofollow"
       className="inline-block rounded-full border border-slate-300 px-4 py-2 text-sm underline"
     >
-      Watch video ↗
+      {t('watchVideo')} ↗
     </a>
   );
 }

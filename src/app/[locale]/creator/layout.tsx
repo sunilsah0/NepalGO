@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import PortalShell from '@/components/PortalShell';
 import { requireRole } from '@/lib/guard';
 
@@ -10,14 +11,15 @@ export default async function CreatorLayout({
 }) {
   const { locale } = await params;
   await requireRole(locale, ['CREATOR']);
+  const t = await getTranslations('Portal');
   return (
     <PortalShell
-      title="Creator Studio"
+      title={t('creatorTitle')}
       accent="bg-fuchsia-700"
       links={[
-        { href: '/creator', label: 'Dashboard' },
-        { href: '/creator/content', label: 'My content' },
-        { href: '/creator/earnings', label: 'Earnings' },
+        { href: '/creator', label: t('dashboard') },
+        { href: '/creator/content', label: t('myContent') },
+        { href: '/creator/earnings', label: t('earnings') },
       ]}
     >
       {children}

@@ -22,9 +22,9 @@ export async function askGroq(messages: Msg[], maxTokens = 1200): Promise<string
   return data.choices?.[0]?.message?.content ?? '';
 }
 
-export function groqErrorText(e: unknown) {
+export function groqErrorKey(e: unknown): 'aiNoKey' | 'aiBusy' | 'aiFailed' {
   const m = e instanceof Error ? e.message : '';
-  if (m === 'NO_KEY') return 'The AI is not set up yet (GROQ_API_KEY is missing).';
-  if (m === 'RATE_LIMIT') return 'The free AI is busy right now. Please try again in a minute.';
-  return 'The AI could not answer. Check GROQ_API_KEY and GROQ_MODEL, then try again.';
+  if (m === 'NO_KEY') return 'aiNoKey';
+  if (m === 'RATE_LIMIT') return 'aiBusy';
+  return 'aiFailed';
 }

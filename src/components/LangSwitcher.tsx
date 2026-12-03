@@ -15,7 +15,7 @@ export default function LangSwitcher() {
     <select
       value={locale}
       onChange={(e) => router.replace(pathname, { locale: e.target.value })}
-      className="rounded border px-2 py-1 text-black"
+      className="rounded border bg-white px-2 py-1 text-black"
     >
       {routing.locales.map((l) => (
         <option key={l} value={l}>{names[l]}</option>

@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import PortalShell from '@/components/PortalShell';
 import { requireRole } from '@/lib/guard';
 
@@ -10,16 +11,17 @@ export default async function AdminLayout({
 }) {
   const { locale } = await params;
   await requireRole(locale, ['ADMIN']);
+  const t = await getTranslations('Portal');
   return (
     <PortalShell
-      title="Admin Control"
+      title={t('adminTitle')}
       accent="bg-slate-900"
       links={[
-        { href: '/admin', label: 'Overview' },
-        { href: '/admin/vendors', label: 'Approve vendors' },
-        { href: '/admin/listings', label: 'Approve listings' },
-        { href: '/admin/content', label: 'Approve content' },
-        { href: '/admin/bookings', label: 'All bookings' },
+        { href: '/admin', label: t('overview') },
+        { href: '/admin/vendors', label: t('approveVendors') },
+        { href: '/admin/listings', label: t('approveListings') },
+        { href: '/admin/content', label: t('approveContent') },
+        { href: '/admin/bookings', label: t('allBookings') },
       ]}
     >
       {children}

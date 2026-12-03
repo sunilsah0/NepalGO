@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import PortalShell from '@/components/PortalShell';
 import { requireRole } from '@/lib/guard';
 
@@ -10,14 +11,15 @@ export default async function VendorLayout({
 }) {
   const { locale } = await params;
   await requireRole(locale, ['VENDOR']);
+  const t = await getTranslations('Portal');
   return (
     <PortalShell
-      title="Vendor Portal"
+      title={t('vendorTitle')}
       accent="bg-emerald-700"
       links={[
-        { href: '/vendor', label: 'Dashboard' },
-        { href: '/vendor/listings', label: 'My listings' },
-        { href: '/vendor/bookings', label: 'Bookings' },
+        { href: '/vendor', label: t('dashboard') },
+        { href: '/vendor/listings', label: t('myListings') },
+        { href: '/vendor/bookings', label: t('bookings') },
       ]}
     >
       {children}

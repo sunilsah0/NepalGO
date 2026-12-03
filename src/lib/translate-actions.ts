@@ -1,26 +1,28 @@
 'use server';
 
 import { z } from 'zod';
+import { getTranslations } from 'next-intl/server';
 import { auth } from '@/auth';
-import { askGroq, groqErrorText } from '@/lib/groq';
+import { askGroq, groqErrorKey } from '@/lib/groq';
 import { takeAiTurn } from '@/lib/ai-limits';
 import { LANGUAGES } from '@/lib/languages';
 
 type R = { ok: boolean; text: string; pron?: string; speech?: string };
 
 export async function translateText(_prev: R | null, formData: FormData): Promise<R | null> {
+  const t = await getTranslations('Msg');
   const session = await auth();
-  if (!session?.user) return { ok: false, text: 'Please log in to use the translator.' };
-  if (!process.env.GROQ_API_KEY) return { ok: false, text: groqErrorText(new Error('NO_KEY')) };
+  if (!session?.user) return { ok: false, text: t('aiLogin') };
+  if (!process.env.GROQ_API_KEY) return { ok: false, text: t('aiNoKey') };
 
   const parsed = z
     .object({ text: z.string().trim().min(1).max(500), target: z.string() })
     .safeParse(Object.fromEntries(formData));
   const lang = LANGUAGES.find((l) => l.name === (parsed.success ? parsed.data.target : ''));
-  if (!parsed.success || !lang) return { ok: false, text: 'Please type some text (up to 500 characters) and choose a language.' };
+  if (!parsed.success || !lang) return { ok: false, text: t('aiInvalid') };
 
   const limit = await takeAiTurn(session.user.id, 'translate');
-  if (limit) return { ok: false, text: limit };
+  if (limit) return { ok: false, text: t(limit.key, { n: limit.n }) };
 
   const system =
     `You are a careful travel translator. Translate the text inside the <text> tags into ${lang.name}. ` +
@@ -43,6 +45,6 @@ export async function translateText(_prev: R | null, formData: FormData): Promis
     const pron = pronLine?.slice(5).trim();
     return { ok: true, text, pron: pron && pron !== '-' ? pron : undefined, speech: lang.speech };
   } catch (e) {
-    return { ok: false, text: groqErrorText(e) };
+    return { ok: false, text: t(groqErrorKey(e)) };
   }
 }

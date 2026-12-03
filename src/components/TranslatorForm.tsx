@@ -1,22 +1,17 @@
 'use client';
 
 import { useActionState, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { translateText } from '@/lib/translate-actions';
 import { LANGUAGES } from '@/lib/languages';
 
-const QUICK = [
-  'How much is this?',
-  'Where is the bus station?',
-  'I need help, please call the police.',
-  'Is this food vegetarian?',
-  'Please take me to this hotel.',
-];
-
 export default function TranslatorForm() {
+  const t = useTranslations('Translate');
   const [state, action, pending] = useActionState(translateText, null);
   const [text, setText] = useState('');
   const [big, setBig] = useState(false);
   const input = 'w-full rounded border border-slate-300 px-3 py-2';
+  const quick = ['q1', 'q2', 'q3', 'q4', 'q5'] as const;
 
   function listen() {
     if (!state?.ok || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -35,24 +30,24 @@ export default function TranslatorForm() {
           onChange={(e) => setText(e.target.value)}
           rows={4}
           maxLength={500}
-          placeholder="Type or paste what you want to say, in any language"
+          placeholder={t('placeholder')}
           className={input}
           required
         />
         <div className="flex flex-wrap gap-2">
-          {QUICK.map((q) => (
-            <button type="button" key={q} onClick={() => setText(q)} className="rounded-full border border-slate-300 px-3 py-1 text-xs">
-              {q}
+          {quick.map((k) => (
+            <button type="button" key={k} onClick={() => setText(t(k))} className="rounded-full border border-slate-300 px-3 py-1 text-xs">
+              {t(k)}
             </button>
           ))}
         </div>
-        <label className="text-sm">Translate into
+        <label className="text-sm">{t('into')}
           <select name="target" defaultValue="Nepali" className={input}>
             {LANGUAGES.map((l) => <option key={l.name}>{l.name}</option>)}
           </select>
         </label>
         <button disabled={pending} className="rounded-full bg-red-600 px-5 py-2 font-semibold text-white disabled:opacity-60">
-          {pending ? 'Translating...' : 'Translate'}
+          {pending ? t('going') : t('go')}
         </button>
       </form>
 
@@ -61,16 +56,13 @@ export default function TranslatorForm() {
           {state.ok ? (
             <>
               <p className="text-2xl font-semibold">{state.text}</p>
-              {state.pron && <p className="mt-2 text-slate-600">Say it like: {state.pron}</p>}
+              {state.pron && <p className="mt-2 text-slate-600">{t('say')} {state.pron}</p>}
               <div className="mt-4 flex flex-wrap gap-3">
-                <button onClick={listen} className="rounded-full bg-sky-700 px-5 py-2 font-semibold text-white">Listen</button>
-                <button onClick={() => setBig(true)} className="rounded-full bg-emerald-700 px-5 py-2 font-semibold text-white">Show to person</button>
-                <button onClick={() => navigator.clipboard?.writeText(state.text)} className="rounded-full border border-slate-300 px-5 py-2">Copy</button>
+                <button onClick={listen} className="rounded-full bg-sky-700 px-5 py-2 font-semibold text-white">{t('listen')}</button>
+                <button onClick={() => setBig(true)} className="rounded-full bg-emerald-700 px-5 py-2 font-semibold text-white">{t('show')}</button>
+                <button onClick={() => navigator.clipboard?.writeText(state.text)} className="rounded-full border border-slate-300 px-5 py-2">{t('copy')}</button>
               </div>
-              <p className="mt-3 text-xs text-slate-500">
-                If you hear nothing, your phone may have no voice for this language. Use Show to person instead.
-                AI translation can make mistakes. For safety or medical matters, ask a human to confirm.
-              </p>
+              <p className="mt-3 text-xs text-slate-500">{t('voiceNote')}</p>
             </>
           ) : (
             <p className="text-red-600">{state.text}</p>
@@ -81,7 +73,7 @@ export default function TranslatorForm() {
       {big && state?.ok && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black p-6 text-center text-white">
           <p className="text-4xl font-bold leading-snug md:text-6xl">{state.text}</p>
-          <button onClick={() => setBig(false)} className="mt-10 rounded-full border border-white px-6 py-2">Close</button>
+          <button onClick={() => setBig(false)} className="mt-10 rounded-full border border-white px-6 py-2">{t('close')}</button>
         </div>
       )}
     </div>
