@@ -6,18 +6,16 @@ import { Link } from '@/i18n/navigation';
 import BookingForm from '@/components/BookingForm';
 import ReviewForm from '@/components/ReviewForm';
 import Stars from '@/components/Stars';
-import LangSwitcher from '@/components/LangSwitcher';
 import VideoEmbed from '@/components/VideoEmbed';
-
-
-
-
+import LangSwitcher from '@/components/LangSwitcher';
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const t = await getTranslations('Listing');
   const tc = await getTranslations('Cat');
   const tr = await getTranslations('Reg');
+  const trv = await getTranslations('Reviews');
+  const tw = await getTranslations('Watch');
 
   const l = await db.listing.findUnique({ where: { id }, include: { vendor: true } });
   if (!l || l.status !== 'APPROVED' || l.vendor.status !== 'APPROVED') notFound();
@@ -29,12 +27,14 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
     orderBy: { createdAt: 'desc' },
   });
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
+
   const posts = await db.creatorPost.findMany({
     where: { listingId: id, status: 'APPROVED' },
     include: { user: true },
     orderBy: { createdAt: 'desc' },
     take: 4,
   });
+
   const myTrip = session?.user
     ? await db.booking.findFirst({
         where: { userId: session.user.id, listingId: id, status: 'CONFIRMED' },
@@ -77,22 +77,24 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
           >
             {t('whatsapp')}
           </a>
+
           {posts.length > 0 && (
             <section className="mt-10">
-              <h2 className="mb-3 text-xl font-bold">Videos from creators</h2>
+              <h2 className="mb-3 text-xl font-bold">{tw('videos')}</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 {posts.map((p) => (
                   <div key={p.id}>
                     <VideoEmbed url={p.videoUrl} title={p.title} />
                     <div className="mt-1 text-sm font-semibold">{p.title}</div>
-                    <div className="text-xs text-slate-500">by {p.user.name.split(' ')[0]}</div>
+                    <div className="text-xs text-slate-500">{tw('by')} {p.user.name.split(' ')[0]}</div>
                   </div>
                 ))}
               </div>
             </section>
           )}
+
           <section id="reviews" className="mt-10">
-            <h2 className="mb-3 text-xl font-bold">Reviews</h2>
+            <h2 className="mb-3 text-xl font-bold">{trv('title')}</h2>
             {myTrip && (
               <div className="mb-4">
                 <ReviewForm listingId={l.id} rating={mine?.rating} comment={mine?.comment} />
@@ -104,12 +106,12 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                   <div className="flex items-center gap-2">
                     <Stars value={r.rating} />
                     <span className="text-sm font-semibold">{r.user.name.split(' ')[0]}</span>
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-900">Verified traveler</span>
+                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-900">{trv('verified')}</span>
                   </div>
                   <p className="mt-1 text-sm">{r.comment}</p>
                 </div>
               ))}
-              {reviews.length === 0 && <p className="text-slate-600">No reviews yet.</p>}
+              {reviews.length === 0 && <p className="text-slate-600">{trv('none')}</p>}
             </div>
           </section>
         </div>

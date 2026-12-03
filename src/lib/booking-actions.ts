@@ -2,6 +2,7 @@
 
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
+import { getTranslations } from 'next-intl/server';
 import { auth } from '@/auth';
 import { db } from '@/lib/db';
 import { assertRole } from '@/lib/guard';
@@ -9,8 +10,9 @@ import { assertRole } from '@/lib/guard';
 type R = { ok: boolean; msg: string };
 
 export async function createBooking(_prev: R | null, formData: FormData): Promise<R | null> {
+  const t = await getTranslations('Msg');
   const session = await auth();
-  if (!session?.user) return { ok: false, msg: 'Please log in first.' };
+  if (!session?.user) return { ok: false, msg: t('loginFirst') };
 
   const parsed = z
     .object({
@@ -21,13 +23,13 @@ export async function createBooking(_prev: R | null, formData: FormData): Promis
     })
     .safeParse(Object.fromEntries(formData));
 
-  if (!parsed.success) return { ok: false, msg: 'Please choose a date and the number of guests.' };
+  if (!parsed.success) return { ok: false, msg: t('bookInvalid') };
 
   const date = new Date(parsed.data.date);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   if (Number.isNaN(date.getTime()) || date < today) {
-    return { ok: false, msg: 'Please choose a date in the future.' };
+    return { ok: false, msg: t('dateFuture') };
   }
 
   const listing = await db.listing.findUnique({
@@ -35,7 +37,7 @@ export async function createBooking(_prev: R | null, formData: FormData): Promis
     include: { vendor: true },
   });
   if (!listing || listing.status !== 'APPROVED' || listing.vendor.status !== 'APPROVED') {
-    return { ok: false, msg: 'This listing is not available.' };
+    return { ok: false, msg: t('notAvailable') };
   }
 
   await db.booking.create({
@@ -49,13 +51,7 @@ export async function createBooking(_prev: R | null, formData: FormData): Promis
   });
 
   revalidatePath('/', 'layout');
-    return {
-    ok: true,
-    msg:
-      parsed.data.payMode === 'PAY_NOW'
-        ? 'Request sent. Open My bookings and pay with the test card.'
-        : 'Request sent. The vendor will confirm it. You can pay any time from My bookings.',
-  };
+  return { ok: true, msg: parsed.data.payMode === 'PAY_NOW' ? t('sentPayNow') : t('sentPayLater') };
 }
 
 export async function setBookingStatus(id: string, status: 'CONFIRMED' | 'CANCELLED') {

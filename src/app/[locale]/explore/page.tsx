@@ -16,6 +16,7 @@ export default async function Explore({
   const t = await getTranslations('Explore');
   const tc = await getTranslations('Cat');
   const tr = await getTranslations('Reg');
+  const tn = await getTranslations('Nav');
 
   const region = REGS.find((r) => r === sp.region);
   const category = CATS.find((c) => c === sp.category);
@@ -50,13 +51,15 @@ export default async function Explore({
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-sky-100 to-amber-50 p-6 text-slate-900 md:p-10">
-      <div className="mb-6 flex items-center justify-between">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <Link href="/" className="text-xl font-bold">Nepal<span className="text-red-600">Go</span></Link>
-        <Link href="/bookings" className="underline">My bookings</Link>
-        <Link href="/planner" className="underline">AI planner</Link>
-        <Link href="/translate" className="underline">Translator</Link>
-        <Link href="/watch" className="underline">Watch</Link>
-        <LangSwitcher />
+        <nav className="flex flex-wrap items-center gap-4 text-sm">
+          <Link href="/watch" className="underline">{tn('watch')}</Link>
+          <Link href="/planner" className="underline">{tn('planner')}</Link>
+          <Link href="/translate" className="underline">{tn('translator')}</Link>
+          <Link href="/bookings" className="underline">{tn('myBookings')}</Link>
+          <LangSwitcher />
+        </nav>
       </div>
       <h1 className="mb-4 text-3xl font-bold">{t('title')}</h1>
 

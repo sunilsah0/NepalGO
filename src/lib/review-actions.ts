@@ -2,14 +2,16 @@
 
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
+import { getTranslations } from 'next-intl/server';
 import { auth } from '@/auth';
 import { db } from '@/lib/db';
 
 type R = { ok: boolean; msg: string };
 
 export async function saveReview(_prev: R | null, formData: FormData): Promise<R | null> {
+  const t = await getTranslations('Msg');
   const session = await auth();
-  if (!session?.user) return { ok: false, msg: 'Please log in first.' };
+  if (!session?.user) return { ok: false, msg: t('loginFirst') };
 
   const parsed = z
     .object({
@@ -19,13 +21,13 @@ export async function saveReview(_prev: R | null, formData: FormData): Promise<R
     })
     .safeParse(Object.fromEntries(formData));
 
-  if (!parsed.success) return { ok: false, msg: 'Choose 1 to 5 stars and write a short comment.' };
+  if (!parsed.success) return { ok: false, msg: t('reviewInvalid') };
 
   const { listingId, rating, comment } = parsed.data;
   const trip = await db.booking.findFirst({
     where: { userId: session.user.id, listingId, status: 'CONFIRMED' },
   });
-  if (!trip) return { ok: false, msg: 'Only travelers with a confirmed booking can review.' };
+  if (!trip) return { ok: false, msg: t('reviewNeedTrip') };
 
   await db.review.upsert({
     where: { userId_listingId: { userId: session.user.id, listingId } },
@@ -34,5 +36,5 @@ export async function saveReview(_prev: R | null, formData: FormData): Promise<R
   });
 
   revalidatePath('/', 'layout');
-  return { ok: true, msg: 'Thank you! Your review is saved.' };
+  return { ok: true, msg: t('reviewSaved') };
 }
