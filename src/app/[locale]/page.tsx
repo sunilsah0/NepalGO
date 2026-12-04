@@ -33,7 +33,9 @@ export default function Home() {
   const t = useTranslations('Home');
   const c = useTranslations('Cine');
   const n = useTranslations('Nav');
+  const s = useTranslations('Sos');
   const pill = 'rounded-full border border-white/40 bg-black/30 px-4 py-2 backdrop-blur';
+  
 
   return (
     <main className="relative text-white">
@@ -45,6 +47,7 @@ export default function Home() {
           <Link href="/explore" className="hidden underline md:inline">{t('explore')}</Link>
           <Link href="/watch" className="hidden underline md:inline">{n('watch')}</Link>
           <Link href="/login" className="underline">{t('login')}</Link>
+          <Link href="/sos" className="rounded-full bg-red-600 px-3 py-1 font-bold">{s('menu')}</Link>
           <LangSwitcher />
         </nav>
       </header>
@@ -74,12 +77,14 @@ export default function Home() {
               <TiltCard icon="🌐" title={c('f2')} text={c('f2t')} href="/translate" />
               <TiltCard icon="🎥" title={c('f3')} text={c('f3t')} href="/watch" />
               <TiltCard icon="🆘" title={c('f4')} text={c('f4t')} />
+              <TiltCard icon="🆘" title={c('f4')} text={c('f4t')} href="/sos" />
             </div>
             <div className="mt-10 flex flex-wrap justify-center gap-3 text-sm">
               <Link href="/vendor" className={pill}>{t('vendor')}</Link>
               <Link href="/creator" className={pill}>{t('creator')}</Link>
               <Link href="/admin" className={pill}>{t('admin')}</Link>
               <Link href="/signup" className={pill}>{t('signup')}</Link>
+              
             </div>
           </Reveal>
         </section>

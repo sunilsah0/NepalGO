@@ -17,6 +17,7 @@ export default async function Explore({
   const tc = await getTranslations('Cat');
   const tr = await getTranslations('Reg');
   const tn = await getTranslations('Nav');
+  const tsos = await getTranslations('Sos');
 
   const region = REGS.find((r) => r === sp.region);
   const category = CATS.find((c) => c === sp.category);
@@ -58,6 +59,7 @@ export default async function Explore({
           <Link href="/planner" className="underline">{tn('planner')}</Link>
           <Link href="/translate" className="underline">{tn('translator')}</Link>
           <Link href="/bookings" className="underline">{tn('myBookings')}</Link>
+          <Link href="/sos" className="font-bold text-red-600 underline">{tsos('menu')}</Link>
           <LangSwitcher />
         </nav>
       </div>
