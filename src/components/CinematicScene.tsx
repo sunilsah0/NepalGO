@@ -58,6 +58,7 @@ export default function CinematicScene() {
       renderer = new THREE.WebGLRenderer({ antialias: !small });
     } catch {
       el.style.background = 'linear-gradient(#8fc4ec, #eccf8a)';
+      el.style.opacity = '1';
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 2));
@@ -115,7 +116,7 @@ export default function CinematicScene() {
     // Trees on the hills and the plain
     const treeCount = small ? 250 : 600;
     const trees = new THREE.InstancedMesh(
-      new THREE.ConeGeometry(1.3, 4.5, 5),
+      new THREE.ConeGeometry(1.0, 3.6, 5 ),
       new THREE.MeshLambertMaterial({ color: 0x2c6a3a, flatShading: true }),
       treeCount,
     );
@@ -127,7 +128,7 @@ export default function CinematicScene() {
       const z = -40 - rand() * 255;
       if (Math.abs(x) < 5) continue;
       const s = 0.7 + rand() * 0.9;
-      m.compose(new THREE.Vector3(x, heightAt(x, z) + 2.2 * s, z), q, new THREE.Vector3(s, s, s));
+      m.compose(new THREE.Vector3(x, heightAt(x, z) + 1.8 * s, z), q, new THREE.Vector3(s, s, s));
       trees.setMatrixAt(placed++, m);
     }
     scene.add(trees);
@@ -214,6 +215,7 @@ export default function CinematicScene() {
         dust.position.set(Math.sin(t * 0.05) * 5, Math.sin(t * 0.2) * 2, 0);
       }
       renderer.render(scene, camera);
+      el.style.opacity = '1';
       raf = requestAnimationFrame(frame);
     };
     frame();
@@ -235,5 +237,5 @@ export default function CinematicScene() {
     };
   }, []);
 
-  return <div ref={mount} aria-hidden className="fixed inset-0 z-0" />;
+  return <div ref={mount} aria-hidden className="fixed inset-0 z-0 opacity-0 transition-opacity duration-1000" />;
 }

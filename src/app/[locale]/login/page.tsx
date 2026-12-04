@@ -1,10 +1,20 @@
 import AuthForm from '@/components/AuthForm';
+import CinematicScene from '@/components/CinematicScene';
+import { Link } from '@/i18n/navigation';
 
 export default async function LoginPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   return (
-    <main className="min-h-screen bg-gradient-to-b from-sky-200 to-amber-100 p-6">
-      <AuthForm mode="login" locale={locale} />
+    <main className="relative min-h-screen">
+      <CinematicScene />
+      <div className="relative z-10 flex min-h-screen items-center justify-center p-6">
+        <div className="w-full max-w-sm">
+          <Link href="/" className="mb-4 block text-center text-3xl font-bold text-white drop-shadow">
+            Nepal<span className="text-red-500">Go</span>
+          </Link>
+          <AuthForm mode="login" locale={locale} />
+        </div>
+      </div>
     </main>
   );
 }

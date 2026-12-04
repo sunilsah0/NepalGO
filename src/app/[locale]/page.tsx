@@ -4,6 +4,7 @@ import LangSwitcher from '@/components/LangSwitcher';
 import CinematicScene from '@/components/CinematicScene';
 import Reveal from '@/components/Reveal';
 import TiltCard from '@/components/TiltCard';
+import ScrollProgress from '@/components/ScrollProgress';
 
 type ChapterProps = {
   tag: string;
@@ -40,6 +41,8 @@ export default function Home() {
   return (
     <main className="relative text-white">
       <CinematicScene />
+       <ScrollProgress />
+      <div aria-hidden className="pointer-events-none fixed inset-0 z-[1] bg-gradient-to-b from-black/35 via-transparent to-black/45" />
 
       <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-3 bg-black/25 px-4 py-3 backdrop-blur-md md:px-8">
         <Link href="/" className="text-xl font-bold">Nepal<span className="text-red-500">Go</span></Link>
