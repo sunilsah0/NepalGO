@@ -52,6 +52,8 @@ export async function createListing(_prev: R | null, formData: FormData): Promis
       region: z.enum(['HIMALAYAN', 'HILLY', 'TERAI']),
       priceUsd: z.coerce.number().int().min(1).max(100000),
       imageUrl: z.string(),
+      lat: z.string(),
+      lon: z.string(),
     })
     .safeParse(Object.fromEntries(formData));
 
@@ -59,9 +61,27 @@ export async function createListing(_prev: R | null, formData: FormData): Promis
     return { ok: false, msg: 'Please fill every field. The description needs at least 10 characters.' };
   }
 
-  const { imageUrl, ...rest } = parsed.data;
+  const { imageUrl, lat, lon, ...rest } = parsed.data;
+  const hasLat = lat.trim() !== '';
+  const hasLon = lon.trim() !== '';
+  if (hasLat !== hasLon) {
+    return { ok: false, msg: 'Enter both latitude and longitude, or leave both empty.' };
+  }
+
+  let latN: number | null = null;
+  let lonN: number | null = null;
+  if (hasLat && hasLon) {
+    latN = Number(lat);
+    lonN = Number(lon);
+    const inNepal =
+      Number.isFinite(latN) && Number.isFinite(lonN) && latN >= 26 && latN <= 31 && lonN >= 79.5 && lonN <= 88.5;
+    if (!inNepal) {
+      return { ok: false, msg: 'The location must be inside Nepal. Example: 27.7172 and 85.3240.' };
+    }
+  }
+
   await db.listing.create({
-    data: { vendorId: vendor.id, ...rest, imageUrl: imageUrl || null },
+    data: { vendorId: vendor.id, ...rest, imageUrl: imageUrl || null, lat: latN, lon: lonN },
   });
 
   revalidatePath('/', 'layout');

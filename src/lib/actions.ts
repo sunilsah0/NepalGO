@@ -40,12 +40,16 @@ export async function login(_prev: string | null, formData: FormData) {
   const t = await getTranslations('Msg');
   const asked = String(formData.get('locale') ?? 'en');
   const locale = (routing.locales as readonly string[]).includes(asked) ? asked : 'en';
+  const email = String(formData.get('email') ?? '').toLowerCase();
+
+  const u = await db.user.findUnique({ where: { email }, select: { role: true } });
+  const home = u && u.role !== 'USER' ? u.role.toLowerCase() : '';
 
   try {
     await signIn('credentials', {
-      email: formData.get('email'),
+      email,
       password: formData.get('password'),
-      redirectTo: `/${locale}`,
+      redirectTo: `/${locale}/${home}`,
     });
   } catch (e) {
     if (e instanceof AuthError) return t('wrongLogin');

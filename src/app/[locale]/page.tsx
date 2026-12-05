@@ -5,6 +5,7 @@ import CinematicScene from '@/components/CinematicScene';
 import Reveal from '@/components/Reveal';
 import TiltCard from '@/components/TiltCard';
 import ScrollProgress from '@/components/ScrollProgress';
+import UserMenu from '@/components/UserMenu';
 
 type ChapterProps = {
   tag: string;
@@ -35,6 +36,7 @@ export default function Home() {
   const c = useTranslations('Cine');
   const n = useTranslations('Nav');
   const s = useTranslations('Sos');
+  const mp = useTranslations('Map');
   const pill = 'rounded-full border border-white/40 bg-black/30 px-4 py-2 backdrop-blur';
   
 
@@ -49,8 +51,9 @@ export default function Home() {
         <nav className="flex items-center gap-4 text-sm">
           <Link href="/explore" className="hidden underline md:inline">{t('explore')}</Link>
           <Link href="/watch" className="hidden underline md:inline">{n('watch')}</Link>
-          <Link href="/login" className="underline">{t('login')}</Link>
+          <UserMenu />
           <Link href="/sos" className="rounded-full bg-red-600 px-3 py-1 font-bold">{s('menu')}</Link>
+          <Link href="/map" className="hidden underline md:inline">{mp('menu')}</Link>
           <LangSwitcher />
         </nav>
       </header>

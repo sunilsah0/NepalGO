@@ -93,6 +93,8 @@ model Listing {
   bookings    Booking[]
   reviews     Review[]
   posts       CreatorPost[]
+  lat         Float?
+  lon         Float?
 }
 
 model Booking {

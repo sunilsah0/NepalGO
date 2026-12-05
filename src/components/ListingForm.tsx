@@ -8,6 +8,9 @@ export default function ListingForm() {
   const [img, setImg] = useState('');
   const [uploading, setUploading] = useState(false);
   const [upError, setUpError] = useState('');
+  const [lat, setLat] = useState('');
+  const [lon, setLon] = useState('');
+  const [locMsg, setLocMsg] = useState('');
   const input = 'w-full rounded border border-slate-300 px-3 py-2';
 
   async function upload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -32,6 +35,23 @@ export default function ListingForm() {
     setUploading(false);
   }
 
+  function fillMyLocation() {
+    if (!('geolocation' in navigator)) {
+      setLocMsg('This browser cannot find your location.');
+      return;
+    }
+    setLocMsg('Finding your location...');
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        setLat(p.coords.latitude.toFixed(5));
+        setLon(p.coords.longitude.toFixed(5));
+        setLocMsg('Done. Check that the numbers match your business place.');
+      },
+      () => setLocMsg('Location is blocked or not available. Type the numbers instead.'),
+      { enableHighAccuracy: true, timeout: 15000 },
+    );
+  }
+
   return (
     <form action={action} className="flex flex-col gap-3 rounded-2xl bg-white p-6 shadow">
       <h2 className="text-lg font-bold">Add a listing</h2>
@@ -53,6 +73,22 @@ export default function ListingForm() {
         </select>
       </div>
       <input name="priceUsd" type="number" min={1} placeholder="Price in USD" className={input} required />
+
+      <div className="rounded-lg bg-slate-50 p-3">
+        <div className="mb-2 text-sm font-semibold">Location on the map (optional)</div>
+        <div className="grid grid-cols-2 gap-3">
+          <input name="lat" value={lat} onChange={(e) => setLat(e.target.value)} inputMode="decimal" placeholder="Latitude, e.g. 27.7172" className={input} />
+          <input name="lon" value={lon} onChange={(e) => setLon(e.target.value)} inputMode="decimal" placeholder="Longitude, e.g. 85.3240" className={input} />
+        </div>
+        <button type="button" onClick={fillMyLocation} className="mt-2 rounded-full border border-slate-400 px-4 py-1 text-sm">
+          Use my current location
+        </button>
+        {locMsg && <p className="mt-1 text-xs text-slate-600">{locMsg}</p>}
+        <p className="mt-1 text-xs text-slate-500">
+          Tip: on openstreetmap.org, right-click your place and choose Show address to see the numbers.
+        </p>
+      </div>
+
       <div>
         <input type="file" accept="image/*" onChange={upload} />
         {uploading && <p className="text-sm text-slate-500">Uploading...</p>}

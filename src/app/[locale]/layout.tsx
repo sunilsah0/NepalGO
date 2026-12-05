@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Inter, Noto_Sans_Devanagari } from 'next/font/google';
 import { routing } from '@/i18n/routing';
 import '../globals.css';
+import PwaRegister from '@/components/PwaRegister';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const deva = Noto_Sans_Devanagari({ subsets: ['devanagari'], variable: '--font-deva', display: 'swap' });
@@ -22,9 +23,13 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   return (
-    <html lang={locale} className={`${inter.variable} ${deva.variable}`}>
-      <body>
+    <html lang={locale} className={`${inter.variable} ${deva.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      <body suppressHydrationWarning>
+        <PwaRegister />
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      </body>
       </body>
     </html>
   );
